@@ -1,0 +1,19 @@
+FROM node:18-alpine
+
+WORKDIR /app
+
+# Install dependencies first (better caching)
+COPY package*.json ./
+RUN npm install
+
+# Copy source code
+COPY . .
+
+# Install wget for healthcheck
+RUN apk add --no-cache wget
+
+# Expose port
+EXPOSE 3001
+
+# Development command
+CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0", "--port", "3001"]

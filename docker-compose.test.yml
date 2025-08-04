@@ -1,0 +1,46 @@
+version: '3.8'
+
+services:
+  # Application for testing
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.test
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=test
+    networks:
+      - test-network
+
+  # E2E Tests
+  e2e-tests:
+    build:
+      context: .
+      dockerfile: Dockerfile.e2e
+    depends_on:
+      - app
+    environment:
+      - PLAYWRIGHT_BASE_URL=http://app:3000
+    volumes:
+      - ./test-results:/app/test-results
+      - ./playwright-report:/app/playwright-report
+    networks:
+      - test-network
+    command: npm run test:e2e
+
+  # Test database (if needed)
+  test-db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: teddy_test
+      POSTGRES_USER: test
+      POSTGRES_PASSWORD: test123
+    ports:
+      - "5433:5432"
+    networks:
+      - test-network
+
+networks:
+  test-network:
+    driver: bridge

@@ -1,0 +1,30 @@
+{
+  "name": "teddy-customer-management",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:mfe-customers\" \"npm run dev:app-shell\"",
+    "dev:app-shell": "npm run dev --workspace=packages/app-shell",
+    "dev:mfe-customers": "npm run dev --workspace=packages/mfe-customers",
+    "dev:design-system": "npm run dev --workspace=packages/mfe-design-system",
+    "build": "npm run build --workspaces",
+    "build:app-shell": "npm run build --workspace=packages/app-shell",
+    "build:mfe-customers": "npm run build --workspace=packages/mfe-customers",
+    "build:design-system": "npm run build --workspace=packages/mfe-design-system",
+    "test": "npm run test --workspaces",
+    "lint": "npm run lint --workspaces",
+    "test:integration": "vitest run src/test/integration --reporter=verbose",
+    "docker:dev": "docker compose up --build",
+    "docker:dev:detached": "docker compose up --build -d",
+    "docker:stop": "docker compose down"
+  },
+  "devDependencies": {
+    "@testing-library/user-event": "^14.6.1",
+    "concurrently": "^8.2.2",
+    "msw": "^2.10.4"
+  }
+}

@@ -1,0 +1,22 @@
+FROM node:20-alpine
+
+# Set working directory
+WORKDIR /app
+
+# Copy everything and install
+COPY . .
+
+# Install all dependencies
+RUN npm install && \
+    cd packages/app-shell && npm install && \
+    cd ../mfe-customers && npm install && \
+    cd ../mfe-design-system && npm install
+
+# Build design system first to make it available
+RUN cd packages/mfe-design-system && npm run build
+
+# Expose ports
+EXPOSE 3000 3001
+
+# Start development
+CMD ["npm", "run", "dev"]

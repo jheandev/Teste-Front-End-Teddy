@@ -1,0 +1,1 @@
+{"root":["./src/App.tsx","./src/main.tsx","./src/components/CustomerCard.tsx","./src/components/__tests__/CustomerCard.test.tsx","./src/features/CustomerForm.tsx","./src/hooks/useCustomers.ts","./src/pages/CustomerList.tsx","./src/services/customerService.ts","./src/store/customerStore.ts"],"version":"5.8.3"}

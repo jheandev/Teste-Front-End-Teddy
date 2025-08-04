@@ -1,0 +1,21 @@
+FROM node:18-alpine
+
+WORKDIR /app
+
+# Copy package files
+COPY package*.json ./
+
+# Install dependencies
+RUN npm install
+
+# Copy source code
+COPY . .
+
+# Build initially
+RUN npm run build
+
+# Expose volume for dist
+VOLUME ["/app/dist"]
+
+# Watch and rebuild command
+CMD ["npm", "run", "dev"]
